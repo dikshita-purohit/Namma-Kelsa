@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "637208804879",
+    "firebase_url": "https://mindmatrix-prj1-698b3-default-rtdb.firebaseio.com",
+    "project_id": "mindmatrix-prj1-698b3",
+    "storage_bucket": "mindmatrix-prj1-698b3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:637208804879:android:e6a4449bd9978847d52d7a",
+        "android_client_info": {
+          "package_name": "com.example.mindmatrixnammakelsa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "637208804879-hlq24lom230slv2q3s8p8shnnl2uk45a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mindmatrixnammakelsa",
+            "certificate_hash": "a074284d762f75ed4c6953173c6dde954106cfea"
+          }
+        },
+        {
+          "client_id": "637208804879-j7u7jus4rck1ertjf8fj2k7jp13vlnb0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQPcQTdvQv2FQam4PTFbmyNMY3UBHUvNo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "637208804879-j7u7jus4rck1ertjf8fj2k7jp13vlnb0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
