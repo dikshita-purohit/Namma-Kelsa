@@ -12,7 +12,7 @@ import javax.inject.Singleton
 class GeminiRepository @Inject constructor(
     private val context: Context
 ) {
-    private val apiKey = "AIzaSyD5nsA5fJF-LTdTn_FG8HqRmgalJJCRNAA" // Replace with your actual API key
+    private val apiKey = "You_API_Key" // Replace with your actual API key
     
     suspend fun generateSearchQuery(userQuery: String): Result<String> = withContext(Dispatchers.IO) {
         try {
