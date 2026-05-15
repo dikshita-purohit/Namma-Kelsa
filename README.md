@@ -11,6 +11,7 @@ MindMatrix NammaKelsa is a localized (English/Kannada) service-bridging platform
 
 ### 2. Configuration (check once)
 - Firebase: The `google-services.json` and API configurations are already included in the project.
+- Gemini api key: Enter your gemini API key in GeminiRepository.kt file
 - Gradle: Dependencies for Firebase (Firestore, Auth, Storage), Hilt, Compose, and Gemini AI are pre-configured.
 
 ### 3. Build and Run
