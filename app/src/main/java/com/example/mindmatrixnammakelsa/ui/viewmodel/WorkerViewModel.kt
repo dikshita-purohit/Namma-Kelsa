@@ -5,7 +5,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mindmatrixnammakelsa.data.model.Worker
-import com.example.mindmatrixnammakelsa.data.repository.StorageRepository
+import com.example.mindmatrixnammakelsa.data.repository.CloudinaryRepository
 import com.example.mindmatrixnammakelsa.data.repository.WorkerRepository
 import com.google.firebase.firestore.GeoPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,7 +18,7 @@ import javax.inject.Inject
 @HiltViewModel
 class WorkerViewModel @Inject constructor(
     private val workerRepository: WorkerRepository,
-    private val storageRepository: StorageRepository
+    private val cloudinaryRepository: CloudinaryRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<WorkerUiState>(WorkerUiState.Initial)
@@ -43,13 +43,15 @@ class WorkerViewModel @Inject constructor(
             try {
                 var photoUrl = ""
                 profilePhotoUri?.let {
-                    Log.d("WorkerViewModel", "Uploading profile photo...")
-                    val result = storageRepository.uploadProfilePhoto(uid, it)
+                    Log.d("WorkerViewModel", "📤 Starting profile photo upload for worker: $uid")
+                    val result = cloudinaryRepository.uploadProfilePhoto(uid, it)
                     if (result.isSuccess) {
                         photoUrl = result.getOrNull() ?: ""
-                        Log.d("WorkerViewModel", "Photo upload success: $photoUrl")
+                        Log.d("WorkerViewModel", "✅ Profile photo uploaded successfully!")
+                        Log.d("WorkerViewModel", "🖼️ Image URL: $photoUrl")
                     } else {
-                        Log.e("WorkerViewModel", "Photo upload failed: ${result.exceptionOrNull()?.message}")
+                        val error = result.exceptionOrNull()?.message ?: "Unknown error"
+                        Log.e("WorkerViewModel", "❌ Profile photo upload failed: $error")
                     }
                 }
 
@@ -112,9 +114,12 @@ class WorkerViewModel @Inject constructor(
 
     fun uploadGalleryImage(uid: String, imageIndex: Int, uri: Uri) {
         viewModelScope.launch {
-            val result = storageRepository.uploadGalleryImage(uid, imageIndex, uri)
+            Log.d("WorkerViewModel", "📤 Starting gallery image upload for worker: $uid, index: $imageIndex")
+            val result = cloudinaryRepository.uploadGalleryImage(uid, imageIndex, uri)
             if (result.isSuccess) {
                 val imageUrl = result.getOrNull() ?: ""
+                Log.d("WorkerViewModel", "✅ Gallery image uploaded successfully!")
+                Log.d("WorkerViewModel", "🖼️ Image URL: $imageUrl")
                 _worker.value?.let { worker ->
                     val updatedGallery = worker.galleryUrls.toMutableList()
                     if (updatedGallery.size <= imageIndex) {
@@ -125,7 +130,11 @@ class WorkerViewModel @Inject constructor(
                     val updatedWorker = worker.copy(galleryUrls = updatedGallery)
                     workerRepository.updateWorker(updatedWorker)
                     _worker.value = updatedWorker
+                    Log.d("WorkerViewModel", "📝 Worker gallery updated. Total images: ${updatedGallery.size}")
                 }
+            } else {
+                val error = result.exceptionOrNull()?.message ?: "Unknown error"
+                Log.e("WorkerViewModel", "❌ Gallery image upload failed: $error")
             }
         }
     }

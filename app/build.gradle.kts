@@ -18,6 +18,16 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary = true
+        }
+        
+        // Read Cloudinary credentials from local.properties
+        val cloudinaryCloudName = project.findProperty("CLOUDINARY_CLOUD_NAME") ?: "dil2k8pmm"
+        val cloudinaryUploadPreset = project.findProperty("CLOUDINARY_UPLOAD_PRESET") ?: "ml_default"
+        
+        buildConfigField("String", "CLOUDINARY_CLOUD_NAME", "\"$cloudinaryCloudName\"")
+        buildConfigField("String", "CLOUDINARY_UPLOAD_PRESET", "\"$cloudinaryUploadPreset\"")
     }
 
 
@@ -30,11 +40,10 @@ android {
             )
             signingConfig = signingConfigs.getByName("debug")
         }
-//        getByName("debug") {
-//            isMinifyEnabled = false // Ensure this is FALSE for debug
-//            isShrinkResources = false
-//            signingConfig = signingConfigs.getByName("debug")
-//        }
+    }
+    
+    buildFeatures {
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -67,8 +76,10 @@ dependencies {
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
-    implementation(libs.firebase.storage)
     implementation(libs.firebase.auth)
+    
+    // OkHttp for Cloudinary uploads
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     
     // Coil for image loading
     implementation(libs.coil.compose)

@@ -11,7 +11,8 @@ MindMatrix NammaKelsa is a localized (English/Kannada) service-bridging platform
 
 ### 2. Configuration (check once)
 - Firebase: The `google-services.json` and API configurations are already included in the project.
-- Gradle: Dependencies for Firebase (Firestore, Auth, Storage), Hilt, Compose, and Gemini AI are pre-configured.
+- Cloudinary: Set up Cloudinary credentials for image storage (see CLOUDINARY_SETUP.md)
+- Gradle: Dependencies for Firebase (Firestore, Auth), Cloudinary, Hilt, Compose, and Gemini AI are pre-configured.
 
 ### 3. Build and Run
 1. Click on the `Build` button in Android Studio.
@@ -48,7 +49,9 @@ MindMatrix NammaKelsa is a localized (English/Kannada) service-bridging platform
 - **Backend**: Firebase
   - Authentication
   - Firestore (Database)
-  - Storage (Image Hosting)
+- **Image Storage**: Cloudinary
+  - Profile photos
+  - Work gallery images
 - **AI Integration**: Google Gemini AI for intelligent search
 - **Image Loading**: Coil
 - **Async Operations**: Kotlin Coroutines & Flow
@@ -59,8 +62,9 @@ MindMatrix NammaKelsa is a localized (English/Kannada) service-bridging platform
 app/
 ├── src/main/java/com/example/mindmatrixnammakelsa/
 │   ├── data/
+│   │   ├── cloudinary/     # Cloudinary configuration
 │   │   ├── model/          # Data models (User, Worker, Rating, etc.)
-│   │   └── repository/     # Data repositories (Firestore, Storage)
+│   │   └── repository/     # Data repositories (Firestore, Cloudinary)
 │   ├── navigation/
 │   │   ├── NavGraph.kt     # Navigation graph
 │   │   └── Screen.kt       # Screen routes
@@ -69,6 +73,7 @@ app/
 │   │   └── viewmodel/      # ViewModels for business logic
 │   └── NammaKelsaApplication.kt
 ├── google-services.json    # Firebase configuration
+├── CLOUDINARY_SETUP.md     # Cloudinary setup guide
 └── build.gradle.kts        # App-level build configuration
 ```
 
@@ -93,6 +98,7 @@ app/
 - JDK 17
 - Android SDK 36
 - Firebase account
+- Cloudinary account (for image storage)
 - Google AI API key (for Gemini integration)
 
 ### Firebase Setup (How it is done)
@@ -109,13 +115,20 @@ app/
 3. **Enable Services**
    - Authentication: Enable Email/Password and Google Sign-In
    - Firestore: Create database
-   - Storage: Enable for file uploads
 
-4. **Google AI Setup**
+4. **Cloudinary Setup**
+   - Create a Cloudinary account at [cloudinary.com](https://cloudinary.com)
+   - Create an unsigned upload preset
+   - Set environment variables:
+     - `CLOUDINARY_CLOUD_NAME`: Your Cloudinary cloud name
+     - `CLOUDINARY_UPLOAD_PRESET`: Your upload preset name
+   - See [CLOUDINARY_SETUP.md](CLOUDINARY_SETUP.md) for detailed instructions
+
+5. **Google AI Setup**
    - Get API key from [Google AI Studio](https://aistudio.google.com/)
    - Add the API key to your project configuration
 
-5. **Get SHA-1 Fingerprint**
+6. **Get SHA-1 Fingerprint**
    ```bash
    keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
    ```
@@ -132,7 +145,8 @@ The project uses:
 
 Key dependencies include:
 - Jetpack Compose BOM
-- Firebase BOM
+- Firebase BOM (Auth, Firestore)
+- Cloudinary Android SDK (Image storage)
 - Hilt for dependency injection
 - Coil for image loading
 - Navigation Compose
